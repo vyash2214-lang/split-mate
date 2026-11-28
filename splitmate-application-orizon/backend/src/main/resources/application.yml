@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/splitmate?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER:splitmate}
+    password: ${DB_PASSWORD:splitmate_dev}
+  flyway:
+    enabled: true
+server:
+  port: ${PORT:8080}
+app:
+  cors:
+    # Comma-separated browser origins/patterns. Manus Preview uses a dynamic HTTPS subdomain.
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,https://*.manus.computer}
